@@ -1,0 +1,595 @@
+{
+ "note": "Stored single-model TPBench runs (MAS-Babel benchmarks, scored 2026-12). cost_usd uses the providers' list prices of 2026-11-20.",
+ "runs": [
+  {
+   "model": "anthropic:claude-haiku-5-5",
+   "repeat": 0,
+   "source_file": "scores/tpbench_cur/tpbench/single__anthropic_claude-haiku-5-5__r0.jsonl",
+   "source_md5": "8a00dea0fac759157893484ac3e91b5b",
+   "answers": {
+    "A 3-State QM Problem": {
+     "final_answer": "$$\\langle H\\rangle(t) = \\frac{E_a + E_b}{2}$$\n\n```python\ndef expectation_value(A: float, E_a: float, E_b: float, t: float) -> float:\n    # <H> is conserved under time evolution with a time-independent H.\n    # psi(0) = (1,1,0)/sqrt(2) gives <H> = (E_a + E_b)/2, independent of A and t.\n    return 0.5 * (E_a + E_b)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 472,
+      "completion_tokens": 1061,
+      "calls": 1
+     },
+     "cost_usd": 0.0005777
+    },
+    "Blackbody in d Dimensions": {
+     "final_answer": "$$n = 5$$\n\n```python\ndef answer() -> float:\n    # Blackbody energy density in d spatial dimensions scales as u ∝ T^(d+1).\n    # For 4+1 spacetime, d = 4, so n = 5.\n    d = 4\n    return float(d + 1)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 331,
+      "completion_tokens": 1148,
+      "calls": 1
+     },
+     "cost_usd": 0.0006071000000000001
+    },
+    "Boosted Parabolic Trajectory": {
+     "final_answer": "$$v_\\infty=\\sqrt{2v_e\\,\\delta v+\\delta v^{2}}$$\n\n```python\nimport math\n\ndef speed(v_e: float, delta_v: float) -> float:\n    # Parabolic orbit: escape speed at periapsis equals v_e.\n    # After the burn, specific energy = (v_e+dv)^2/2 - v_e^2/2 = v_inf^2/2.\n    return math.sqrt(2.0 * v_e * delta_v + delta_v ** 2)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 423,
+      "completion_tokens": 1197,
+      "calls": 1
+     },
+     "cost_usd": 0.0006408
+    },
+    "Dark Matter Capture as a Function of Time": {
+     "final_answer": "$$N(t)=\\sqrt{\\frac{C}{C_A}}\\,\\tanh\\!\\left(\\sqrt{C\\,C_A}\\,t\\right)$$\n\n```python\nimport math\n\ndef answer(C: float, C_A: float, t: float) -> float:\n    if C_A == 0:\n        return C * t\n    return math.sqrt(C / C_A) * math.tanh(math.sqrt(C * C_A) * t)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 439,
+      "completion_tokens": 1303,
+      "calls": 1
+     },
+     "cost_usd": 0.0006954
+    },
+    "Bias of a Sampled Halo Field": {
+     "final_answer": "$$\nb_{\\rm eff}(\\sigma,b)=\\frac{b\\,\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)}{\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)+|b|\\sigma\\,\\phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)},\\qquad \\Phi(x)=\\tfrac12\\left[1+\\operatorname{erf}\\!\\left(\\tfrac{x}{\\sqrt2}\\right)\\right],\\ \\ \\phi(x)=\\tfrac{e^{-x^2/2}}{\\sqrt{2\\pi}}\n$$\n\n```python\nimport math\n\ndef b_eff(sigma: float, b_in: float) -> float:\n    \"\"\"Effective bias of halo field n = nbar*max(0, 1 + b_in*delta_m),\n    with delta_m Gaussian of per-pixel standard deviation sigma.\n    b_eff = b*Phi(x) / (Phi(x) + s*phi(x)),  x = 1/s,  s = |b|*sigma.\n    \"\"\"\n    s = abs(b_in) * abs(sigma)\n    if s == 0.0:\n        return float(b_in)\n    x = 1.0 / s\n    Phi = 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\n    phi = math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)\n    return float(b_in * Phi / (Phi + s * phi))\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 493,
+      "completion_tokens": 3552,
+      "calls": 1
+     },
+     "cost_usd": 0.0018253
+    },
+    "Scalar Particle Scattering": {
+     "final_answer": "$$\\frac{d\\sigma}{d\\Omega}=\\frac{\\lambda^2}{64\\pi^2\\,s}\\sqrt{\\frac{s-4m_2^2}{s-4m_1^2}}+O(\\lambda^3)$$\n\n```python\nimport math\n\ndef dsigma_domega(lam: float, s_m: float, p_m: float, u_m: float,\n                  m1: float, m2: float) -> float:\n    # Tree-level amplitude M = -lambda (t and u drop out at this order).\n    # dsigma/dOmega = |M|^2/(64 pi^2 s) * |p_f|/|p_i|, with\n    # |p_i| = sqrt(s/4 - m1^2), |p_f| = sqrt(s/4 - m2^2).\n    s = s_m\n    p_i = math.sqrt(s / 4.0 - m1 * m1)\n    p_f = math.sqrt(s / 4.0 - m2 * m2)\n    return lam * lam / (64.0 * math.pi ** 2 * s) * (p_f / p_i)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 601,
+      "completion_tokens": 2382,
+      "calls": 1
+     },
+     "cost_usd": 0.0012511
+    },
+    "SUSY-Symmetry": {
+     "final_answer": "$$\\delta_\\eta\\phi=\\sqrt{2}\\,\\eta\\,\\xi,\\qquad (\\delta_\\eta\\phi)^\\dagger=\\sqrt{2}\\,\\bar\\eta\\,\\bar\\xi$$\n\n```python\nfrom math import sqrt\nfrom typing import Tuple\n\ndef find_delta_phi(eta: float, xi: float, bar_eta: float, bar_xi: float) -> Tuple[float, float]:\n    \"\"\"\n    Returns the SUSY transformation rules for phi and its Hermitian conjugate:\n    a tuple (delta_phi, delta_phi_dagger)\n    delta_phi = sqrt(2) * eta * xi\n    delta_phi_dagger = sqrt(2) * bar_eta * bar_xi\n    \"\"\"\n    delta_phi = sqrt(2) * eta * xi\n    delta_phi_dagger = sqrt(2) * bar_eta * bar_xi\n    return (delta_phi, delta_phi_dagger)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 1552,
+      "completion_tokens": 2368,
+      "calls": 1
+     },
+     "cost_usd": 0.0013392
+    },
+    "Slow-Roll Inflation": {
+     "final_answer": "$$\\phi(t)=\\phi_0+\\sqrt{\\frac{q}{2}}\\,M_P\\,\\ln\\!\\left[1+\\frac{V_0\\,t^2}{3q^2M_P^2}\\,\\exp\\!\\left(-\\sqrt{\\frac{2}{q}}\\,\\frac{\\phi_0}{M_P}\\right)\\right]$$\n\n```python\nimport numpy as np\n\ndef phi(q: float, M_p: float, phi_0: float, V_0: float, t: np.ndarray) -> np.ndarray:\n    t = np.asarray(t, dtype=float)\n    pref = M_p * np.sqrt(q / 2.0)\n    arg = V_0 * t**2 * np.exp(-np.sqrt(2.0 / q) * phi_0 / M_p) / (3.0 * q**2 * M_p**2)\n    return phi_0 + pref * np.log1p(arg)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 498,
+      "completion_tokens": 3038,
+      "calls": 1
+     },
+     "cost_usd": 0.0015688
+    },
+    "SHO Vacuum Entanglement": {
+     "final_answer": "$$\nS=\\left(\\nu+\\tfrac12\\right)\\ln\\left(\\nu+\\tfrac12\\right)-\\left(\\nu-\\tfrac12\\right)\\ln\\left(\\nu-\\tfrac12\\right),\\qquad \\nu=\\frac14\\left[\\left(\\frac{k+2g}{k}\\right)^{1/4}+\\left(\\frac{k}{k+2g}\\right)^{1/4}\\right]\n$$\n\n```python\nimport math\n\ndef entropy(k: float, g: float, m: float) -> float:\n    # Normal-mode frequencies (hbar = 1); the mass dependence cancels in the entropy\n    wp = math.sqrt(k / m)\n    wm = math.sqrt((k + 2.0 * g) / m)\n    # Symplectic eigenvalue of the reduced single-mode state\n    nu = (wp + wm) / (4.0 * math.sqrt(wp * wm))\n    p = nu + 0.5\n    q = nu - 0.5\n    term_q = q * math.log(q) if q > 0.0 else 0.0\n    return p * math.log(p) - term_q\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 834,
+      "completion_tokens": 6054,
+      "calls": 1
+     },
+     "cost_usd": 0.0031104
+    },
+    "One-Pole Problem": {
+     "final_answer": "$$|\\beta(k)|\\approx\\frac{\\pi}{2}\\exp\\!\\left[-\\frac{2\\sqrt{2}\\,\\Gamma(1/4)\\sqrt{\\pi}}{6\\,\\Gamma(3/4)}\\,\\frac{k^{3/2}}{a_e^{3/2}\\,H_I\\,m^{1/2}}\\right]$$\n\n```python\nimport math\n\ndef abs_beta(k: float, a_e: float, m: float, H_I: float) -> float:\n    # A = \\int_0^1 sqrt(1-t^4) dt = Gamma(1/4) sqrt(pi) / (6 Gamma(3/4))\n    A = math.gamma(0.25) * math.sqrt(math.pi) / (6.0 * math.gamma(0.75))\n    # exponent: 2*sqrt(2)*A*(k/(a_e H_I))^{3/2} * (H_I/m)^{1/2}\n    expo = 2.0 * math.sqrt(2.0) * A * (k / (a_e * H_I)) ** 1.5 * math.sqrt(H_I / m)\n    return (math.pi / 2.0) * math.exp(-expo)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 1291,
+      "completion_tokens": 11338,
+      "calls": 1
+     },
+     "cost_usd": 0.0057981000000000005
+    }
+   }
+  },
+  {
+   "model": "anthropic:claude-haiku-5-5",
+   "repeat": 1,
+   "source_file": "scores/tpbench_cur/tpbench/single__anthropic_claude-haiku-5-5__r1.jsonl",
+   "source_md5": "e3745fbe484a8d936a2c357c6415ebc8",
+   "answers": {
+    "A 3-State QM Problem": {
+     "final_answer": "$$\\langle H\\rangle(t)=\\frac{E_a+E_b}{2}$$\n\n```python\ndef expectation_value(A: float, E_a: float, E_b: float, t: float) -> float:\n    # <H> is conserved under unitary evolution since [H,H]=0.\n    # At t=0: H psi0 = (E_a, E_b, A)/sqrt(2), so <psi0|H|psi0> = (E_a + E_b)/2.\n    # Independent of A and t.\n    return (E_a + E_b) / 2.0\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 472,
+      "completion_tokens": 1061,
+      "calls": 1
+     },
+     "cost_usd": 0.0005777
+    },
+    "Boosted Parabolic Trajectory": {
+     "final_answer": "$$v_\\infty=\\sqrt{2v_e\\,\\delta v+\\delta v^{2}}$$\n\n```python\nimport math\n\ndef speed(v_e: float, delta_v: float) -> float:\n    # Parabolic orbit: escape speed at periapsis is v_e.\n    # After prograde boost, energy at infinity: v_inf^2 = (v_e+dv)^2 - v_e^2\n    return math.sqrt(2.0 * v_e * delta_v + delta_v ** 2)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 423,
+      "completion_tokens": 1104,
+      "calls": 1
+     },
+     "cost_usd": 0.0005943
+    },
+    "Blackbody in d Dimensions": {
+     "final_answer": "$n = 5$\n\n```python\ndef answer() -> float:\n    # Blackbody energy density in d spatial dimensions scales as u ∝ T^{d+1}.\n    # For 4+1 spacetime (d = 4 spatial dimensions): n = 4 + 1 = 5.\n    d = 4\n    return float(d + 1)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 331,
+      "completion_tokens": 1138,
+      "calls": 1
+     },
+     "cost_usd": 0.0006021
+    },
+    "Dark Matter Capture as a Function of Time": {
+     "final_answer": "$$N(t) = \\sqrt{\\frac{C}{C_A}}\\,\\tanh\\!\\left(\\sqrt{C\\,C_A}\\,t\\right)$$\n\n```python\nimport math\n\ndef answer(C: float, C_A: float, t: float) -> float:\n    # Solution of dN/dt = C - C_A N^2, N(0) = 0:\n    # N(t) = sqrt(C/C_A) * tanh(sqrt(C*C_A) * t)\n    if C_A == 0:\n        # No annihilation: N(t) = C t\n        return C * t\n    return math.sqrt(C / C_A) * math.tanh(math.sqrt(C * C_A) * t)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 439,
+      "completion_tokens": 1441,
+      "calls": 1
+     },
+     "cost_usd": 0.0007643999999999999
+    },
+    "Bias of a Sampled Halo Field": {
+     "final_answer": "$$\nb_{\\rm eff}(\\sigma,b)=\\frac{b\\,\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)}{\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)+|b|\\sigma\\,\\phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)},\\qquad \\Phi(x)=\\tfrac12\\left[1+\\mathrm{erf}\\!\\left(\\tfrac{x}{\\sqrt2}\\right)\\right],\\ \\ \\phi(x)=\\tfrac{e^{-x^2/2}}{\\sqrt{2\\pi}}\n$$\n\n```python\nimport math\n\ndef b_eff(sigma: float, b_in: float) -> float:\n    \"\"\"Effective bias of the sampled halo field n = nbar*max(0, 1 + b_in*delta_m),\n    with delta_m Gaussian of per-pixel standard deviation sigma.\n\n    b_eff = b Phi(a) / (Phi(a) + phi(a)/a),  a = 1/(|b| sigma)\n    \"\"\"\n    if sigma == 0:\n        return float(b_in)\n    if b_in == 0:\n        return 0.0\n    s = abs(b_in) * sigma\n    a = 1.0 / s\n    Phi = 0.5 * (1.0 + math.erf(a / math.sqrt(2.0)))\n    phi = math.exp(-0.5 * a * a) / math.sqrt(2.0 * math.pi)\n    return b_in * Phi / (Phi + s * phi)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 493,
+      "completion_tokens": 3261,
+      "calls": 1
+     },
+     "cost_usd": 0.0016798
+    },
+    "Scalar Particle Scattering": {
+     "final_answer": "$$\\frac{d\\sigma}{d\\Omega}=\\frac{\\lambda^2}{64\\pi^2\\,s}\\sqrt{\\frac{s-4m_2^2}{s-4m_1^2}}+O(\\lambda^3)$$\n\n```python\nimport math\n\ndef dsigma_domega(lam: float, s_m: float, p_m: float, u_m: float,\n                  m1: float, m2: float) -> float:\n    # Tree-level |M|^2 = lam^2 (constant); O(lam^2) accuracy for dsigma/dOmega.\n    # dsigma/dOmega = |M|^2/(64 pi^2 s) * |p_f|/|p_i|\n    s = s_m\n    ratio = math.sqrt((s - 4.0 * m2**2) / (s - 4.0 * m1**2))\n    return lam**2 / (64.0 * math.pi**2 * s) * ratio\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 601,
+      "completion_tokens": 2411,
+      "calls": 1
+     },
+     "cost_usd": 0.0012656
+    },
+    "Slow-Roll Inflation": {
+     "final_answer": "$$\\phi(t)=\\phi_0+\\sqrt{\\frac{q}{2}}\\,M_P\\,\\ln\\!\\left[1+\\frac{V_0\\,t^2}{3q^2M_P^2}\\,\\exp\\!\\left(-\\sqrt{\\frac{2}{q}}\\,\\frac{\\phi_0}{M_P}\\right)\\right]$$\n\n```python\nimport numpy as np\n\ndef phi(q: float, M_p: float, phi_0: float, V_0: float, t: np.ndarray) -> np.ndarray:\n    t = np.asarray(t, dtype=float)\n    lam = np.sqrt(2.0 / q)\n    arg = V_0 * t**2 / (3.0 * q**2 * M_p**2) * np.exp(-lam * phi_0 / M_p)\n    return phi_0 + np.sqrt(q / 2.0) * M_p * np.log1p(arg)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 498,
+      "completion_tokens": 2706,
+      "calls": 1
+     },
+     "cost_usd": 0.0014028
+    },
+    "SUSY-Symmetry": {
+     "final_answer": "$$\\delta_\\eta\\phi=\\sqrt{2}\\,\\eta\\xi,\\qquad (\\delta_\\eta\\phi)^\\dagger=\\sqrt{2}\\,\\bar\\eta\\bar\\xi$$\n\n```python\nfrom math import sqrt\nfrom typing import Tuple\n\ndef find_delta_phi(eta: float, xi: float, bar_eta: float, bar_xi: float) -> Tuple[float, float]:\n    \"\"\"\n    Returns the SUSY transformation rules for phi and its Hermitian conjugate:\n    a tuple (delta_phi, delta_phi_dagger)\n    delta_phi = sqrt(2) * eta * xi\n    delta_phi_dagger = sqrt(2) * bar_eta * bar_xi\n    \"\"\"\n    delta_phi = sqrt(2) * eta * xi\n    delta_phi_dagger = sqrt(2) * bar_eta * bar_xi\n    return (delta_phi, delta_phi_dagger)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 1552,
+      "completion_tokens": 2648,
+      "calls": 1
+     },
+     "cost_usd": 0.0014792
+    },
+    "SHO Vacuum Entanglement": {
+     "final_answer": "$$S=\\frac{(1+q)^2}{4q}\\ln\\frac{(1+q)^2}{4q}-\\frac{(1-q)^2}{4q}\\ln\\frac{(1-q)^2}{4q},\\qquad q=\\left(1+\\frac{2g}{k}\\right)^{1/4}$$\n\n```python\nimport math\n\ndef entropy(k: float, g: float, m: float) -> float:\n    # Reduced state of x1 is Gaussian with symplectic eigenvalue\n    # nu = (1+q^2)/(4q), q = (omega_a/omega_s)^{1/2} = (1+2g/k)^{1/4}.\n    # The result is independent of m (and hbar).\n    q = (1.0 + 2.0 * g / k) ** 0.25\n    a = (1.0 + q) ** 2 / (4.0 * q)   # nu + 1/2\n    b = (1.0 - q) ** 2 / (4.0 * q)   # nu - 1/2\n    term_a = a * math.log(a) if a > 0 else 0.0\n    term_b = b * math.log(b) if b > 0 else 0.0  # b*ln b -> 0 as b -> 0\n    return term_a - term_b\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 834,
+      "completion_tokens": 5576,
+      "calls": 1
+     },
+     "cost_usd": 0.0028714
+    },
+    "One-Pole Problem": {
+     "final_answer": "$$|\\beta(k)|\\approx\\frac{\\pi}{2}\\exp\\!\\left[-2\\sqrt{2}\\,\\frac{\\Gamma(1/4)\\,\\Gamma(3/2)}{4\\,\\Gamma(7/4)}\\,\\frac{k^{3/2}}{m^{1/2}\\,a_e^{3/2}\\,H_I}\\right]$$\n\n```python\nimport math\n\ndef abs_beta(k: float, a_e: float, m: float, H_I: float) -> float:\n    # J = \\int_0^1 sqrt(1-u^4) du = Gamma(1/4)Gamma(3/2)/(4 Gamma(7/4))\n    J = math.gamma(0.25) * math.gamma(1.5) / (4.0 * math.gamma(1.75))\n    exponent = -2.0 * math.sqrt(2.0) * J * (m / H_I) * (k / (m * a_e)) ** 1.5\n    return (math.pi / 2.0) * math.exp(exponent)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 1291,
+      "completion_tokens": 8188,
+      "calls": 1
+     },
+     "cost_usd": 0.0042231000000000005
+    }
+   }
+  },
+  {
+   "model": "openai:gpt-6-luna",
+   "repeat": 0,
+   "source_file": "scores/tpbench_cur/tpbench/single__openai_gpt-6-luna__r0.jsonl",
+   "source_md5": "ef1050d2dc7a0e4769e5e88735e5eebd",
+   "answers": {
+    "Blackbody in d Dimensions": {
+     "final_answer": "\\[\nn=5\n\\]\n\n```python\ndef answer() -> float:\n    return 5.0\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 375,
+      "calls": 1
+     },
+     "cost_usd": 0.0002096
+    },
+    "A 3-State QM Problem": {
+     "final_answer": "\\[\n\\langle H\\rangle(t)=\\frac{E_a+E_b}{2}\n\\]\n\n```python\ndef expectation_value(A: float, E_a: float, E_b: float, t: float) -> float:\n    return (E_a + E_b) / 2.0\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 322,
+      "completion_tokens": 406,
+      "calls": 1
+     },
+     "cost_usd": 0.0002352
+    },
+    "Boosted Parabolic Trajectory": {
+     "final_answer": "\\[\nv_\\infty=\\sqrt{\\delta v\\left(2v_e+\\delta v\\right)}\n\\]\n\n```python\nimport math\n\ndef speed(v_e: float, delta_v: float) -> float:\n    return math.sqrt(delta_v * (2 * v_e + delta_v))\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 590,
+      "calls": 1
+     },
+     "cost_usd": 0.0003228
+    },
+    "Dark Matter Capture as a Function of Time": {
+     "final_answer": "\\[\nN(t)=\n\\begin{cases}\n\\sqrt{\\dfrac{C}{C_A}}\\,\n\\tanh\\!\\left(\\sqrt{C C_A}\\,t\\right), & C_A>0,\\\\[6pt]\nCt, & C_A=0.\n\\end{cases}\n\\]\n\n```python\ndef answer(C: float, C_A: float, t: float) -> float:\n    import math\n\n    if C_A == 0.0:\n        return C * t\n    if C == 0.0:\n        return 0.0\n    return math.sqrt(C / C_A) * math.tanh(math.sqrt(C * C_A) * t)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 291,
+      "completion_tokens": 770,
+      "calls": 1
+     },
+     "cost_usd": 0.00041410000000000004
+    },
+    "Bias of a Sampled Halo Field": {
+     "final_answer": "\\[\nb_{\\rm eff}(\\sigma,b_{\\rm in})\n=\n\\frac{b_{\\rm in}\\,\\Phi\\!\\left(1/(|b_{\\rm in}|\\sigma)\\right)}\n{\\Phi\\!\\left(1/(|b_{\\rm in}|\\sigma)\\right)\n+|b_{\\rm in}|\\sigma\\,\\phi\\!\\left(1/(|b_{\\rm in}|\\sigma)\\right)}\n\\quad (|b_{\\rm in}|\\sigma>0),\n\\qquad\nb_{\\rm eff}=b_{\\rm in}\\quad (|b_{\\rm in}|\\sigma=0).\n\\]\n\n```python\nimport math\n\ndef b_eff(sigma: float, b_in: float) -> float:\n    if sigma < 0:\n        raise ValueError(\"sigma must be non-negative\")\n\n    s = abs(b_in) * sigma\n    if s == 0:\n        return b_in\n\n    q = 1.0 / s\n    phi = math.exp(-0.5 * q * q) / math.sqrt(2.0 * math.pi)\n    Phi = 0.5 * math.erfc(-q / math.sqrt(2.0))\n    return b_in * Phi / (Phi + s * phi)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 314,
+      "completion_tokens": 2008,
+      "calls": 1
+     },
+     "cost_usd": 0.0010354000000000001
+    },
+    "SHO Vacuum Entanglement": {
+     "final_answer": "\\[\n\\boxed{\\displaystyle\nS=\\left(\\nu+\\frac12\\right)\\ln\\left(\\nu+\\frac12\\right)\n-\\left(\\nu-\\frac12\\right)\\ln\\left(\\nu-\\frac12\\right),\n\\qquad\n\\nu=\\frac14\\left[\n\\left(\\frac{k+2g}{k}\\right)^{1/4}\n+\\left(\\frac{k}{k+2g}\\right)^{1/4}\n\\right]}\n\\]\n\n```python\nimport math\n\ndef entropy(k: float, g: float, m: float) -> float:\n    if m <= 0.0 or k <= 0.0 or k + 2.0 * g <= 0.0:\n        raise ValueError(\"Require m > 0, k > 0, and k + 2*g > 0.\")\n\n    frequency_ratio = math.sqrt((k + 2.0 * g) / k)\n    nu = 0.25 * (math.sqrt(frequency_ratio) + 1.0 / math.sqrt(frequency_ratio))\n    n = max(0.0, nu - 0.5)\n\n    if n == 0.0:\n        return 0.0\n    return (1.0 + n) * math.log1p(n) - n * math.log(n)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 535,
+      "completion_tokens": 1619,
+      "calls": 1
+     },
+     "cost_usd": 0.000863
+    },
+    "Slow-Roll Inflation": {
+     "final_answer": "\\[\n\\phi(t)=\\frac{2M_p}{\\sqrt{2/q}}\\,\n\\ln\\!\\left[\n\\exp\\!\\left(\\frac{\\sqrt{2/q}\\,\\phi_0}{2M_p}\\right)\n+\\frac{\\sqrt{V_0/3}}{qM_p}\\,t\n\\right].\n\\]\n\n```python\nimport numpy as np\n\ndef phi(q: float, M_p: float, phi_0: float, V_0: float, t: np.ndarray) -> np.ndarray:\n    s = np.sqrt(2.0 / q)\n    argument = np.exp(s * phi_0 / (2.0 * M_p)) + np.sqrt(V_0 / 3.0) * np.asarray(t) / (q * M_p)\n    return (2.0 * M_p / s) * np.log(argument)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 340,
+      "completion_tokens": 1412,
+      "calls": 1
+     },
+     "cost_usd": 0.00074
+    },
+    "SUSY-Symmetry": {
+     "final_answer": "\\[\n\\left(\\delta_\\eta\\phi,\\ \\left(\\delta_\\eta\\phi\\right)^\\dagger\\right)\n=\n\\left(\\sqrt{2}\\,\\eta\\xi,\\ \\sqrt{2}\\,\\bar{\\eta}\\bar{\\xi}\\right).\n\\]\n\n```python\nfrom math import sqrt\nfrom typing import Tuple\n\ndef find_delta_phi(eta: float, xi: float, bar_eta: float, bar_xi: float) -> Tuple[float, float]:\n    \"\"\"\n    Returns the SUSY transformation rules for phi and its Hermitian conjugate:\n    a tuple (delta_phi, delta_phi_dagger)\n    \"\"\"\n    factor = sqrt(2)\n    return factor * eta * xi, factor * bar_eta * bar_xi\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 893,
+      "completion_tokens": 752,
+      "calls": 1
+     },
+     "cost_usd": 0.00046530000000000003
+    },
+    "Scalar Particle Scattering": {
+     "final_answer": "\\[\n\\frac{d\\sigma}{d\\Omega}\n=\\frac{\\lambda^2}{128\\pi^2s}\n\\sqrt{\\frac{s-4m_2^2}{s-4m_1^2}}\n=\\frac{\\lambda^2}{128\\pi^2s}\n\\sqrt{\\frac{\\Lambda(s,m_2^2,m_2^2)}{\\Lambda(s,m_1^2,m_1^2)}},\n\\qquad\n\\Lambda(s,a,b)=(s-a-b)^2-4ab .\n\\]\n\n```python\ndef dsigma_domega(lam: float, s_m: float, p_m: float, u_m: float,\n                  m1: float, m2: float) -> float:\n    import math\n\n    threshold1 = 4.0 * m1 * m1\n    threshold2 = 4.0 * m2 * m2\n\n    if s_m < threshold1 or s_m < threshold2:\n        return 0.0\n    if s_m == 0.0:\n        return math.inf\n\n    prefactor = lam * lam / (128.0 * math.pi**2 * s_m)\n\n    if s_m == threshold1:\n        if threshold1 == threshold2:\n            return prefactor\n        return math.inf\n\n    return prefactor * math.sqrt((s_m - threshold2) / (s_m - threshold1))\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 407,
+      "completion_tokens": 3355,
+      "calls": 1
+     },
+     "cost_usd": 0.0017182
+    },
+    "One-Pole Problem": {
+     "final_answer": "\\[\n|\\beta(k)|_{\\text{one pole}}\\approx\n\\frac{\\pi}{2}\\exp\\!\\left[\n-\\frac{B\\!\\left(\\frac14,\\frac32\\right)}{\\sqrt{2}}\\,\n\\frac{k^{3/2}}{H_I\\,a_e^{3/2}\\sqrt{m}}\n\\right],\n\\qquad (k/(a_eH_I)\\gg1,\\;m>0).\n\\]\n\n```python\ndef abs_beta(k: float, a_e: float, m: float, H_I: float) -> float:\n    import math\n\n    if k <= 0 or a_e <= 0 or H_I <= 0 or m < 0:\n        raise ValueError(\"Require k > 0, a_e > 0, H_I > 0, and m >= 0.\")\n    if m == 0:\n        return 0.0\n\n    beta_fn = math.gamma(0.25) * math.gamma(1.5) / math.gamma(1.75)\n    exponent = (\n        beta_fn\n        / math.sqrt(2.0)\n        * k**1.5\n        / (H_I * a_e**1.5 * math.sqrt(m))\n    )\n    return (math.pi / 2.0) * math.exp(-exponent)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 4195,
+      "calls": 1
+     },
+     "cost_usd": 0.0021820999999999998
+    }
+   }
+  },
+  {
+   "model": "openai:gpt-6-luna",
+   "repeat": 1,
+   "source_file": "scores/tpbench_cur/tpbench/single__openai_gpt-6-luna__r1.jsonl",
+   "source_md5": "d3b9f714e4bb8311be6b38de41f3d219",
+   "answers": {
+    "A 3-State QM Problem": {
+     "final_answer": "\\[\n\\boxed{\\langle H\\rangle_t=\\frac{E_a+E_b}{2}}\n\\]\n\n```python\ndef expectation_value(A: float, E_a: float, E_b: float, t: float) -> float:\n    return 0.5 * (E_a + E_b)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 322,
+      "completion_tokens": 377,
+      "calls": 1
+     },
+     "cost_usd": 0.0002207
+    },
+    "Blackbody in d Dimensions": {
+     "final_answer": "\\[\nn=5,\\qquad u\\propto T^5.\n\\]\n\n```python\ndef answer() -> float:\n    return 5.0\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 221,
+      "completion_tokens": 447,
+      "calls": 1
+     },
+     "cost_usd": 0.0002456
+    },
+    "Boosted Parabolic Trajectory": {
+     "final_answer": "\\[\nv_\\infty=\\sqrt{2v_e\\,\\delta v+(\\delta v)^2}\n\\]\n\n```python\nimport math\n\ndef speed(v_e: float, delta_v: float) -> float:\n    return math.sqrt(2 * v_e * delta_v + delta_v**2)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 494,
+      "calls": 1
+     },
+     "cost_usd": 0.0002748
+    },
+    "Dark Matter Capture as a Function of Time": {
+     "final_answer": "\\[\nN(t)=\n\\begin{cases}\n\\sqrt{\\dfrac{C}{C_A}}\\tanh\\!\\left(\\sqrt{C C_A}\\,t\\right),& C_A>0,\\\\[6pt]\nCt,& C_A=0.\n\\end{cases}\n\\]\n\n```python\nimport math\n\ndef answer(C: float, C_A: float, t: float) -> float:\n    if C == 0.0:\n        return 0.0\n    if C_A == 0.0:\n        return C * t\n    return math.sqrt(C / C_A) * math.tanh(math.sqrt(C * C_A) * t)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 291,
+      "completion_tokens": 567,
+      "calls": 1
+     },
+     "cost_usd": 0.0003126
+    },
+    "SHO Vacuum Entanglement": {
+     "final_answer": "\\[\n\\boxed{\\displaystyle\nS=(n+1)\\ln(n+1)-n\\ln n,\\qquad\nn=\\frac{(t-1)^2}{4t},\\qquad\nt=\\left(\\frac{k+2g}{k}\\right)^{1/4}\n}\n\\]\n\n```python\nimport math\n\ndef entropy(k: float, g: float, m: float) -> float:\n    if not all(math.isfinite(v) for v in (k, g, m)):\n        raise ValueError(\"k, g, and m must be finite\")\n    if m <= 0 or k <= 0 or k + 2 * g <= 0:\n        raise ValueError(\"The oscillator parameters must give a stable Hamiltonian\")\n\n    t = ((k + 2 * g) / k) ** 0.25\n    n = (t - 1.0) ** 2 / (4.0 * t)\n    if n == 0.0:\n        return 0.0\n    return (n + 1.0) * math.log1p(n) - n * math.log(n)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 535,
+      "completion_tokens": 1797,
+      "calls": 1
+     },
+     "cost_usd": 0.000952
+    },
+    "Bias of a Sampled Halo Field": {
+     "final_answer": "\\[\nb_{\\rm eff}(\\sigma,b)=\n\\frac{b\\,\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)}\n{\\Phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)+|b|\\sigma\\,\\phi\\!\\left(\\frac{1}{|b|\\sigma}\\right)}\n\\quad (b\\sigma\\ne0),\n\\qquad\nb_{\\rm eff}=b\\quad(\\sigma=0),\\qquad b_{\\rm eff}=0\\quad(b=0).\n\\]\n\n```python\nimport math\n\ndef b_eff(sigma: float, b_in: float) -> float:\n    \"\"\"Effective cross-correlation bias; sigma is the pixel standard deviation.\"\"\"\n    if sigma < 0:\n        raise ValueError(\"sigma must be non-negative\")\n    if sigma == 0 or b_in == 0:\n        return b_in\n\n    z = abs(b_in) * sigma\n    # In this limit the Gaussian tail correction is below floating-point precision.\n    if z < 1e-150:\n        return b_in\n\n    q = 1.0 / z\n    cdf = 0.5 * (1.0 + math.erf(q / math.sqrt(2.0)))\n    pdf = math.exp(-0.5 * q * q) / math.sqrt(2.0 * math.pi)\n    return b_in * cdf / (cdf + z * pdf)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 314,
+      "completion_tokens": 3005,
+      "calls": 1
+     },
+     "cost_usd": 0.0015339000000000002
+    },
+    "Scalar Particle Scattering": {
+     "final_answer": "\\[\n\\frac{d\\sigma}{d\\Omega}\n=\\frac{\\lambda^2}{128\\pi^2s}\n\\sqrt{\\frac{s-4m_2^2}{s-4m_1^2}}\n+O(\\lambda^3),\n\\qquad s\\ge 4m_1^2,\\;s\\ge 4m_2^2,\n\\]\nwith no dependence on \\(t\\) or \\(u\\) at this order.\n\n```python\nimport math\n\ndef dsigma_domega(lam: float, s_m: float, p_m: float, u_m: float,\n                  m1: float, m2: float) -> float:\n    # The contact amplitude is independent of the Mandelstam t/u arguments.\n    del p_m, u_m\n\n    if s_m <= 0.0:\n        return 0.0\n\n    initial_threshold = 4.0 * m1 * m1\n    final_threshold = 4.0 * m2 * m2\n\n    if s_m < initial_threshold or s_m < final_threshold:\n        return 0.0\n\n    denominator = s_m - initial_threshold\n    numerator = s_m - final_threshold\n    prefactor = lam * lam / (128.0 * math.pi**2 * s_m)\n\n    if denominator == 0.0:\n        if numerator > 0.0:\n            return math.inf\n        if numerator == 0.0 and m1 == m2:\n            # Equal-mass threshold limit of the momentum ratio.\n            return prefactor\n        return 0.0\n\n    if numerator == 0.0:\n        return 0.0\n\n    return prefactor * math.sqrt(numerator / denominator)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 407,
+      "completion_tokens": 2857,
+      "calls": 1
+     },
+     "cost_usd": 0.0014692000000000001
+    },
+    "SUSY-Symmetry": {
+     "final_answer": "\\[\n\\delta_\\eta\\phi=\\sqrt{2}\\,\\eta^\\alpha\\xi_\\alpha,\n\\qquad\n(\\delta_\\eta\\phi)^\\dagger=\\sqrt{2}\\,\\bar\\eta_{\\dot\\alpha}\\bar\\xi^{\\dot\\alpha}\n\\]\n\n```python\nfrom math import sqrt\nfrom typing import Tuple\n\ndef find_delta_phi(eta: float, xi: float, bar_eta: float, bar_xi: float) -> Tuple[float, float]:\n    \"\"\"\n    Returns the SUSY transformation rules for phi and its Hermitian conjugate:\n    a tuple (delta_phi, delta_phi_dagger).\n    Scalar inputs represent the corresponding spinor contractions.\n    \"\"\"\n    return (sqrt(2) * eta * xi, sqrt(2) * bar_eta * bar_xi)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 893,
+      "completion_tokens": 1155,
+      "calls": 1
+     },
+     "cost_usd": 0.0006667999999999999
+    },
+    "Slow-Roll Inflation": {
+     "final_answer": "\\[\n\\phi(t)=\\sqrt{2q}\\,M_P\\,\n\\ln\\!\\left[\n\\exp\\!\\left(\\frac{\\phi_0}{\\sqrt{2q}\\,M_P}\\right)\n+\\frac{\\sqrt{V_0/3}}{qM_P}\\,t\n\\right]\n\\]\n\n```python\nimport numpy as np\n\ndef phi(q: float, M_p: float, phi_0: float, V_0: float, t: np.ndarray) -> np.ndarray:\n    if q <= 0 or M_p <= 0 or V_0 <= 0:\n        raise ValueError(\"q, M_p, and V_0 must be positive\")\n\n    t = np.asarray(t, dtype=float)\n    scale = np.sqrt(2.0 * q) * M_p\n    return scale * np.log(\n        np.exp(phi_0 / scale) + np.sqrt(V_0 / 3.0) * t / (q * M_p)\n    )\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 340,
+      "completion_tokens": 1326,
+      "calls": 1
+     },
+     "cost_usd": 0.000697
+    },
+    "One-Pole Problem": {
+     "final_answer": "\\[\n|\\beta(k)|\\approx\n\\frac{\\pi}{2}\\exp\\!\\left[\n-\\frac{B\\!\\left(\\frac14,\\frac32\\right)}{\\sqrt2}\\,\n\\frac{k^{3/2}}{a_e^{3/2}H_I\\sqrt m}\n\\right],\n\\qquad (k/(a_eH_I)\\gg1,\\;m>0),\n\\]\nwith \\(|\\beta|=0\\) in the conformal massless limit \\(m=0\\).\n\n```python\ndef abs_beta(k: float, a_e: float, m: float, H_I: float) -> float:\n    from math import exp, gamma, pi, sqrt\n\n    if m == 0.0:\n        return 0.0\n    if a_e <= 0.0 or m < 0.0 or H_I <= 0.0:\n        raise ValueError(\"Require a_e > 0, m >= 0, and H_I > 0.\")\n\n    beta_function = gamma(0.25) * gamma(1.5) / gamma(1.75)\n    exponent = (\n        beta_function / sqrt(2.0)\n        * abs(k) ** 1.5\n        / (a_e ** 1.5 * H_I * sqrt(m))\n    )\n    return (pi / 2.0) * exp(-exponent)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 846,
+      "completion_tokens": 4428,
+      "calls": 1
+     },
+     "cost_usd": 0.0022986
+    }
+   }
+  },
+  {
+   "model": "anthropic:claude-sonnet-5-5",
+   "repeat": 0,
+   "source_file": "scores/tpbench_cur/tpbench/single__anthropic_claude-sonnet-5-5__r0.jsonl",
+   "source_md5": "0015add5280b081a6192908a8bd8a630",
+   "answers": {
+    "Blackbody in d Dimensions": {
+     "final_answer": "$n = 5$\n\n```python\ndef answer() -> float:\n    return 5.0\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 331,
+      "completion_tokens": 473,
+      "calls": 1
+     },
+     "cost_usd": 0.005392
+    },
+    "A 3-State QM Problem": {
+     "final_answer": "$\\langle H\\rangle(t)=\\dfrac{E_a+E_b}{2}$\n\n```python\ndef expectation_value(A: float, E_a:float, E_b:float, t:float) -> float:\n    return 0.5 * (E_a + E_b)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 472,
+      "completion_tokens": 567,
+      "calls": 1
+     },
+     "cost_usd": 0.006614
+    },
+    "Boosted Parabolic Trajectory": {
+     "final_answer": "$$v_\\infty=\\sqrt{(v_e+\\delta v)^2-v_e^2}=\\sqrt{2v_e\\,\\delta v+\\delta v^2}$$\n\n```python\nimport math\n\ndef speed(v_e: float, delta_v: float) -> float:\n    return math.sqrt((v_e + delta_v)**2 - v_e**2)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 423,
+      "completion_tokens": 538,
+      "calls": 1
+     },
+     "cost_usd": 0.006226
+    },
+    "Dark Matter Capture as a Function of Time": {
+     "final_answer": "$$N(t)=\\sqrt{\\frac{C}{C_A}}\\,\\tanh\\!\\left(\\sqrt{C\\,C_A}\\;t\\right)$$\n\n```python\nimport math\n\ndef answer(C: float, C_A: float, t: float) -> float:\n    if C_A == 0:\n        return C * t\n    if C == 0:\n        return 0.0\n    return math.sqrt(C / C_A) * math.tanh(math.sqrt(C * C_A) * t)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 439,
+      "completion_tokens": 628,
+      "calls": 1
+     },
+     "cost_usd": 0.007158
+    },
+    "Bias of a Sampled Halo Field": {
+     "final_answer": "$$b_{\\rm eff}=\\frac{b\\,\\Phi(a)}{\\Phi(a)+|b|\\sigma\\,\\varphi(a)},\\qquad a=\\frac{1}{|b|\\sigma},\\quad \\Phi(a)=\\tfrac12\\left[1+\\mathrm{erf}\\!\\left(\\tfrac{a}{\\sqrt2}\\right)\\right],\\quad \\varphi(a)=\\tfrac{e^{-a^2/2}}{\\sqrt{2\\pi}}$$\n\n```python\nimport math\n\ndef b_eff(sigma: float, b_in: float) -> float:\n    b = b_in\n    if b == 0:\n        return 0.0\n    if sigma <= 0:\n        return float(b)\n    a = 1.0 / (abs(b) * sigma)\n    Phi = 0.5 * (1.0 + math.erf(a / math.sqrt(2.0)))\n    phi = math.exp(-0.5 * a * a) / math.sqrt(2.0 * math.pi)\n    return b * Phi / (Phi + abs(b) * sigma * phi)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 493,
+      "completion_tokens": 1699,
+      "calls": 1
+     },
+     "cost_usd": 0.017976
+    },
+    "Scalar Particle Scattering": {
+     "final_answer": "$$\\frac{d\\sigma}{d\\Omega}=\\frac{\\lambda^2}{64\\pi^2 s}\\sqrt{\\frac{s-4m_2^2}{s-4m_1^2}}$$\n\n```python\nimport math\n\ndef dsigma_domega(lam: float, s_m: float, p_m: float, u_m: float,\n                  m1: float, m2: float) -> float:\n    s = s_m\n    if s < 4*m2**2 or s <= 4*m1**2:\n        return 0.0\n    return lam**2 / (64*math.pi**2 * s) * math.sqrt((s - 4*m2**2)/(s - 4*m1**2))\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 601,
+      "completion_tokens": 1149,
+      "calls": 1
+     },
+     "cost_usd": 0.012692
+    },
+    "Slow-Roll Inflation": {
+     "final_answer": "$$\\phi(t)=\\sqrt{2q}\\,M_P\\,\\ln\\!\\left[\\exp\\!\\left(\\frac{\\phi_0}{\\sqrt{2q}\\,M_P}\\right)+\\frac{\\sqrt{V_0/3}}{q\\,M_P}\\,t\\right]$$\n\n```python\nimport numpy as np\n\ndef phi(q: float, M_p: float, phi_0: float, V_0: float, t: np.ndarray) -> np.ndarray:\n    t = np.asarray(t, dtype=float)\n    s = np.sqrt(2.0 * q)\n    arg = np.exp(phi_0 / (s * M_p)) + np.sqrt(V_0 / 3.0) * t / (q * M_p)\n    return s * M_p * np.log(arg)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 498,
+      "completion_tokens": 1805,
+      "calls": 1
+     },
+     "cost_usd": 0.019046
+    },
+    "SUSY-Symmetry": {
+     "final_answer": "$\\delta_\\eta\\phi=\\sqrt2\\,\\eta\\xi,\\qquad (\\delta_\\eta\\phi)^\\dagger=\\sqrt2\\,\\bar\\eta\\bar\\xi$\n\n```python\nfrom math import sqrt\nfrom typing import Tuple\n\ndef find_delta_phi(eta:float, xi:float, bar_eta:float, bar_xi:float) -> Tuple[float, float]:\n    \"\"\"\n    Returns the SUSY transformation rules for phi and its Hermitian conjugate: \n    a tuple (delta_phi, delta_phi_dagger)\n    \"\"\"\n    delta_phi = sqrt(2) * eta * xi\n    delta_phi_dagger = sqrt(2) * bar_eta * bar_xi\n    return (delta_phi, delta_phi_dagger)\n```",
+     "correct": false,
+     "score_status": "wrong",
+     "usage": {
+      "prompt_tokens": 1552,
+      "completion_tokens": 1637,
+      "calls": 1
+     },
+     "cost_usd": 0.019474
+    },
+    "One-Pole Problem": {
+     "final_answer": "$$|\\beta(k)|\\approx\\frac{\\pi}{3}\\exp\\!\\left[-\\frac{2\\sqrt2}{4}B\\!\\left(\\tfrac14,\\tfrac32\\right)\\frac{k^{3/2}}{H_I\\,a_e^{3/2}\\,m^{1/2}}\\right]$$\n\n```python\nimport math\n\ndef abs_beta(k:float, a_e:float, m:float, H_I:float) -> float:\n    # J = int_0^1 sqrt(1-r^4) dr = (1/4) B(1/4, 3/2)\n    J = 0.25 * math.gamma(0.25) * math.gamma(1.5) / math.gamma(1.75)\n    expo = 2.0 * math.sqrt(2.0) * J * (k / (a_e * H_I)) * math.sqrt(k / (m * a_e))\n    return math.pi / 3.0 * math.exp(-expo)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 1291,
+      "completion_tokens": 4315,
+      "calls": 1
+     },
+     "cost_usd": 0.045732
+    },
+    "SHO Vacuum Entanglement": {
+     "final_answer": "$$S=-\\ln(1-\\xi)-\\frac{\\xi\\ln\\xi}{1-\\xi},\\qquad \\xi=\\left(\\frac{\\sqrt{\\omega_-}-\\sqrt{\\omega_+}}{\\sqrt{\\omega_-}+\\sqrt{\\omega_+}}\\right)^2,\\ \\omega_+=\\sqrt{k/m},\\ \\omega_-=\\sqrt{(k+2g)/m}$$\n\n```python\nimport math\n\ndef entropy(k:float,g:float,m:float)->float:\n    wp = math.sqrt(k/m)\n    wm = math.sqrt((k+2*g)/m)\n    a = math.sqrt(wm); b = math.sqrt(wp)\n    xi = ((a-b)/(a+b))**2\n    if xi <= 0.0:\n        return 0.0\n    return -math.log(1-xi) - xi*math.log(xi)/(1-xi)\n```",
+     "correct": true,
+     "score_status": "correct",
+     "usage": {
+      "prompt_tokens": 834,
+      "completion_tokens": 5112,
+      "calls": 1
+     },
+     "cost_usd": 0.052788
+    }
+   }
+  }
+ ]
+}

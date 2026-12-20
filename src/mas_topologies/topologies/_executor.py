@@ -19,6 +19,27 @@ from autogen_agentchat.base import TerminationCondition
 from autogen_agentchat.messages import BaseAgentEvent, BaseChatMessage, StopMessage
 
 
+def python_code_tool(work_dir: str, timeout: int = 120):
+    """A Python execution tool for agents (``role_tools`` in :class:`TopologyAgent`).
+
+    The agent calls it mid-turn, sees the output and continues its answer in the
+    same turn.  Each call runs as a separate, fresh script in *work_dir*.
+    """
+    from autogen_ext.code_executors.local import LocalCommandLineCodeExecutor
+    from autogen_ext.tools.code_execution import PythonCodeExecutionTool
+
+    Path(work_dir).mkdir(parents=True, exist_ok=True)
+    return PythonCodeExecutionTool(LocalCommandLineCodeExecutor(work_dir=work_dir, timeout=timeout))
+
+
+def tool_kwargs(tools, max_tool_iterations: int = 5) -> dict:
+    """Extra AssistantAgent kwargs for an agent with tools ({} without)."""
+    if not tools:
+        return {}
+    return {"tools": list(tools), "reflect_on_tool_use": True,
+            "max_tool_iterations": max_tool_iterations}
+
+
 def make_code_executor_agent(work_dir: str, sources: Optional[Sequence[str]] = None):
     """Return a :class:`CodeExecutorAgent` backed by a local subprocess executor.
 

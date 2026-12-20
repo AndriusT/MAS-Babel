@@ -7,7 +7,7 @@ from autogen_agentchat.teams import RoundRobinGroupChat
 from ..models import TopologyResult
 from ..prompts import CRITIC_SYSTEM_MESSAGE as _DEFAULT_CRITIC
 from ..protocol import VERDICT_INSTRUCTION, approval_termination, with_verdict_instruction
-from ._executor import make_code_executor_agent
+from ._executor import make_code_executor_agent, tool_kwargs
 from ._messages import collect_messages
 
 
@@ -21,6 +21,9 @@ async def run(
     max_rounds: int = 4,
     verdict_instruction: str = VERDICT_INSTRUCTION,
     critic_model_client=None,
+    generator_tools=None,
+    critic_tools=None,
+    max_tool_iterations: int = 5,
 ) -> TopologyResult:
     """Architect proposes, Reviewer checks correctness and design quality.
 
@@ -33,16 +36,22 @@ async def run(
 
     *critic_model_client* drives the Reviewer; it falls back to *model_client*
     (which always drives the Architect) when ``None``.
+
+    *generator_tools* / *critic_tools* (e.g. ``[python_code_tool(work_dir)]``) let the
+    Architect / Reviewer call tools mid-turn (e.g. run Python to check a calculation)
+    before finishing their message; recorded as ``"<agent> [tool]"`` messages.
     """
     architect = AssistantAgent(
         name="Architect",
         model_client=model_client,
         system_message=system_message,
+        **tool_kwargs(generator_tools, max_tool_iterations),
     )
     reviewer = AssistantAgent(
         name="Reviewer",
         model_client=critic_model_client or model_client,
         system_message=with_verdict_instruction(critic_message, verdict_instruction),
+        **tool_kwargs(critic_tools, max_tool_iterations),
     )
 
     if execute_code:

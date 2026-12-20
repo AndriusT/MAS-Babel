@@ -7,8 +7,8 @@ from autogen_agentchat.teams import RoundRobinGroupChat
 from autogen_agentchat.ui import Console
 
 from ..models import TopologyResult
-from ._executor import DoneTermination, make_code_executor_agent
-from ._messages import collect_messages, message_dict
+from ._executor import DoneTermination, make_code_executor_agent, tool_kwargs
+from ._messages import collect_messages, message_dict, response_messages
 
 
 async def run(
@@ -18,6 +18,8 @@ async def run(
     interactive: bool = False,
     execute_code: bool = False,
     work_dir: str = "code_workspace",
+    tools=None,
+    max_tool_iterations: int = 5,
 ) -> TopologyResult:
     """Single agent, one shot (or interactive console mode).
 
@@ -28,11 +30,16 @@ async def run(
 
     When *execute_code* is ``False`` (default) the existing fast single-call
     path is used unchanged.
+
+    *tools* (e.g. ``[python_code_tool(work_dir)]``) are given to the agent, which can
+    call them mid-turn and then finishes its answer (``reflect_on_tool_use``); tool
+    calls are recorded as ``"Architect [tool]"`` messages with their token usage.
     """
     agent = AssistantAgent(
         name="Architect",
         model_client=model_client,
         system_message=system_message,
+        **tool_kwargs(tools, max_tool_iterations),
     )
 
     if execute_code:
@@ -43,8 +50,8 @@ async def run(
             result = await Console(team.run_stream(task=context))
         else:
             result = await team.run(task=context)
-        arch_msgs = [m for m in result.messages if m.source == "Architect"]
-        text = arch_msgs[-1].content if arch_msgs else result.messages[-1].content
+        arch_msgs = [m for m in result.messages if m.source == "Architect" and isinstance(m, TextMessage)]
+        text = arch_msgs[-1].content if arch_msgs else result.messages[-1].to_text()
         messages = collect_messages(result.messages)
         rounds_used = len(arch_msgs)
     elif interactive:
@@ -62,7 +69,7 @@ async def run(
         )
         text = response.chat_message.content
         print(text)
-        messages = [message_dict(response.chat_message)]
+        messages = response_messages(response)
         rounds_used = 1
 
     return TopologyResult(

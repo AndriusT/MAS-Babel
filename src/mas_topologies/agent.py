@@ -33,6 +33,10 @@ VALID_TOPOLOGIES = (
     "debate",
 )
 
+# Roles that can be given tools (role_tools); which topologies support them so far
+TOOL_ROLES = ("generator", "critic", "adversary", "experts", "judge")
+TOOL_ROLES_BY_TOPOLOGY = {"single": ("generator",), "peer_review": ("generator", "critic")}
+
 
 class TopologyAgent:
     """Generic multi-agent topology dispatcher.
@@ -92,6 +96,8 @@ class TopologyAgent:
         aggregation: str = "vote",
         answer_normalizer: Callable[[str], str] = normalize_answer,
         stop_on_consensus: bool = True,
+        role_tools: Optional[Dict[str, List]] = None,
+        max_tool_iterations: int = 5,
     ):
         if topology not in VALID_TOPOLOGIES:
             raise ValueError(
@@ -119,6 +125,17 @@ class TopologyAgent:
         self.adversary_model_client = adversary_model_client or model_client
         self.expert_model_clients = list(expert_model_clients) if expert_model_clients else None
         self.execute_code = execute_code
+        self.role_tools = dict(role_tools or {})
+        self.max_tool_iterations = max_tool_iterations
+        unknown = set(self.role_tools) - set(TOOL_ROLES)
+        if unknown:
+            raise ValueError(f"role_tools: unknown roles {sorted(unknown)}; valid: {TOOL_ROLES}")
+        supported = TOOL_ROLES_BY_TOPOLOGY.get(topology, ())
+        unsupported = {r for r, t in self.role_tools.items() if t} - set(supported)
+        if unsupported:
+            raise NotImplementedError(
+                f"role_tools for {sorted(unsupported)} not supported by topology {topology!r} "
+                f"(supported: {list(supported)})")
         self.work_dir = work_dir
         self.max_rounds = max_rounds
         self.answer_extractor = answer_extractor
@@ -175,12 +192,17 @@ class TopologyAgent:
             result = await run_single(
                 context, self.model_client, effective_system, interactive,
                 execute_code=self.execute_code, work_dir=self.work_dir,
+                tools=self.role_tools.get("generator"),
+                max_tool_iterations=self.max_tool_iterations,
             )
         elif self.topology == "peer_review":
             result = await run_peer_review(
                 context, self.model_client, effective_system, p.critic_message,
                 execute_code=self.execute_code, work_dir=self.work_dir,
                 critic_model_client=self.critic_model_client,
+                generator_tools=self.role_tools.get("generator"),
+                critic_tools=self.role_tools.get("critic"),
+                max_tool_iterations=self.max_tool_iterations,
                 **iter_kw,
             )
         elif self.topology == "adversarial":

@@ -1,0 +1,406 @@
+{
+ "cascade_rows": {
+  "n": 10,
+  "subset": "all public problems",
+  "strong": "claude-sonnet-5-5",
+  "rows": [
+   {
+    "setup": "single claude-haiku-5-5 r0",
+    "correct": 7,
+    "usd_per_problem": 0.00174139,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single claude-haiku-5-5 r1",
+    "correct": 7,
+    "usd_per_problem": 0.00154604,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single claude-sonnet-5-5 r0",
+    "correct": 9,
+    "usd_per_problem": 0.019309800000000002,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single gemini-3.5-flash-lite r0",
+    "correct": 5,
+    "usd_per_problem": 0.00331246,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single gemini-3.8-flash r0",
+    "correct": 9,
+    "usd_per_problem": 0.026315025,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single gpt-6-luna r0",
+    "correct": 7,
+    "usd_per_problem": 0.00081857,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "single gpt-6-luna r1",
+    "correct": 7,
+    "usd_per_problem": 0.0008671200000000001,
+    "escalated": null,
+    "agreed_right": null
+   },
+   {
+    "setup": "self-agreement claude-haiku-5-5 x2 -> claude-sonnet-5-5",
+    "correct": 7,
+    "usd_per_problem": 0.00328743,
+    "escalated": 0.0,
+    "agreed_right": 0.7
+   },
+   {
+    "setup": "self-agreement gpt-6-luna x2 -> claude-sonnet-5-5",
+    "correct": 7,
+    "usd_per_problem": 0.00168569,
+    "escalated": 0.0,
+    "agreed_right": 0.7
+   },
+   {
+    "setup": "two-model claude-haiku-5-5 + gpt-6-luna -> claude-sonnet-5-5",
+    "correct": 8,
+    "usd_per_problem": 0.00566036,
+    "escalated": 0.2,
+    "agreed_right": 0.75
+   }
+  ]
+ },
+ "agreement_decisions": [
+  {
+   "problem_id": "A 3-State QM Problem",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Bias of a Sampled Halo Field",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Blackbody in d Dimensions",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Boosted Parabolic Trajectory",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Dark Matter Capture as a Function of Time",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "One-Pole Problem",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 1.4124687036225568e-14
+  },
+  {
+   "problem_id": "SHO Vacuum Entanglement",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 2.4676980672274016e-12
+  },
+  {
+   "problem_id": "SUSY-Symmetry",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Scalar Particle Scattering",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 2.3686690016694955e-16
+  },
+  {
+   "problem_id": "Slow-Roll Inflation",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "anthropic:claude-haiku-5-5 r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 1.850914430302852e-16
+  },
+  {
+   "problem_id": "A 3-State QM Problem",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Bias of a Sampled Halo Field",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Blackbody in d Dimensions",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Boosted Parabolic Trajectory",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 2.0773349315906857e-16
+  },
+  {
+   "problem_id": "Dark Matter Capture as a Function of Time",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "One-Pole Problem",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "SHO Vacuum Entanglement",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 1.3239814348826442e-12
+  },
+  {
+   "problem_id": "SUSY-Symmetry",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Scalar Particle Scattering",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Slow-Roll Inflation",
+   "a": "openai:gpt-6-luna r0",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 3.9523773978549137e-16
+  },
+  {
+   "problem_id": "A 3-State QM Problem",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Bias of a Sampled Halo Field",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Blackbody in d Dimensions",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Boosted Parabolic Trajectory",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 2.0773349315906862e-16
+  },
+  {
+   "problem_id": "Dark Matter Capture as a Function of Time",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "One-Pole Problem",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 3.668933345917256e-15
+  },
+  {
+   "problem_id": "SHO Vacuum Entanglement",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 3.0218279911543635e-12
+  },
+  {
+   "problem_id": "SUSY-Symmetry",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Scalar Particle Scattering",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": false,
+   "status": "wrong",
+   "max_rel_err": 0.5000000000000001
+  },
+  {
+   "problem_id": "Slow-Roll Inflation",
+   "a": "anthropic:claude-haiku-5-5 r0",
+   "b": "openai:gpt-6-luna r0",
+   "agree": false,
+   "status": "wrong",
+   "max_rel_err": 3.7473753842059048
+  },
+  {
+   "problem_id": "A 3-State QM Problem",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Bias of a Sampled Halo Field",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Blackbody in d Dimensions",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Boosted Parabolic Trajectory",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Dark Matter Capture as a Function of Time",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "One-Pole Problem",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 1.7725097457224494e-14
+  },
+  {
+   "problem_id": "SHO Vacuum Entanglement",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 7.698515109577836e-13
+  },
+  {
+   "problem_id": "SUSY-Symmetry",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": true,
+   "status": "correct",
+   "max_rel_err": 0.0
+  },
+  {
+   "problem_id": "Scalar Particle Scattering",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": false,
+   "status": "wrong",
+   "max_rel_err": 1.0
+  },
+  {
+   "problem_id": "Slow-Roll Inflation",
+   "a": "anthropic:claude-haiku-5-5 r1",
+   "b": "openai:gpt-6-luna r1",
+   "agree": false,
+   "status": "wrong",
+   "max_rel_err": 3.7473753842059048
+  }
+ ],
+ "sources": {
+  "analysis/out/self_cascade_tpbench.json": "0fb1a5745de780cab08aec89fbb15472",
+  "analysis/out/tpbench_agreement.jsonl": "a561725450187384016c271f73bb25ac",
+  "data/tpbench_public.json": "50614a2d950c3ebb19991db7f81734a0"
+ }
+}

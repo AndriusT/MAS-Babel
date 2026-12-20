@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="assets/MAS-babel-logo.png"
-     alt="MAS-Babel logo"
-     width="220">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+  <img alt="MAS-Babel: the library of multi-agent system architectures for science" src="assets/logo-light.png" width="600">
+</picture>
 
 </div>
 
@@ -16,8 +18,6 @@
 
 </div>
 
-
-<h1 align="center">MAS-Babel</h1>
 
 <p align="center">
 
@@ -45,10 +45,12 @@ In progress:
 The implemented MAS architectures are illustrated below:
 
 <p align="center">
-  <img src="assets/architecture_diagram.png" alt="Diagram of the six implemented MAS topologies: single agent, self-reflection, peer review, adversarial, parallel ensemble and debate" width="750" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture_diagram_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture_diagram.png">
+    <img src="assets/architecture_diagram.png" alt="Diagram of the six implemented MAS topologies: single agent, self-reflection, peer review, adversarial, parallel ensemble and debate" width="750" />
+  </picture>
 </p>
-
-
 
 ## Design Philosophy
 
@@ -67,6 +69,9 @@ MAS-Babel is designed to support scientific and research workflows where reliabi
 
 - src/mas_topologies/topologies/
   Core source code: multi-agent architecture (*topology*) implementation.
+
+- src/mas_topologies/cascade.py
+  The agreement cascade (`CascadeAgent`), which combines complete topology runs.
 
 - src/mas_topologies/tasks/ml_architect/
   Task-specific wrapper for ML architecture design (context building and response parsing).
@@ -155,6 +160,24 @@ print(result.final_answer, result.final_answer_tagged)
 - `final_answer` and `final_answer_tagged`;
 - `usage` (as above) and `info` (topology-specific details, e.g. a debate's votes);
 - any `metadata` you pass to `run()`. For model comparisons, include the model used for each role here.
+
+## Agreement Cascade
+
+`CascadeAgent` (in `mas_topologies.cascade`) combines complete topology runs instead of defining a new topology. Two or more inexpensive *members* answer a task independently and in parallel. If their final answers agree, that answer is returned. If they disagree, a stronger, more expensive model answers instead. This is an *LLM cascade* that uses agreement between independent answers as the signal to escalate. It works because different models rarely make the same mistake: when they agree, they are usually right. Members can be any `TopologyAgent`, and you can pass your own rule for when answers agree (`answer_normalizer` or `agree_fn`).
+
+```python
+from mas_topologies import TopologyAgent
+from mas_topologies.cascade import CascadeAgent
+
+cascade = CascadeAgent(
+    members=[TopologyAgent(model_client=cheap_a, prompts=prompts),
+             TopologyAgent(model_client=cheap_b, prompts=prompts)],
+    strong=TopologyAgent(model_client=strong, prompts=prompts),
+)
+result = await cascade.run(task)   # result.info["escalated"]: was the strong model asked?
+```
+
+In our physics benchmarks (paper in preparation), a cascade of two inexpensive models from different providers came within one problem of the most accurate single model at 30–60% of its cost. A cascade of one model sampled twice was weaker, because a model tends to repeat its own errors. The example notebook [`examples/agreement_cascade.ipynb`](examples/agreement_cascade.ipynb) shows the cascade on the public [TPBench](https://tpbench.org) theoretical-physics problems. It replays stored model answers, so it needs no API keys, and an optional cell runs a live cascade.
 
 ## Roadmap
 
